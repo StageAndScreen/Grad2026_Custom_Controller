@@ -1,0 +1,52 @@
+<div class="h-screen max-h-screen p-4 overflow-clip text-white bg-black">
+	<div class="flex flex-row justify-between p-2 rounded-lg bg-primary-600 border border-gray-600 text-2xl mb-2">
+		<p><span class="ms-0.5 me-1">Show Name: </span><span data-show-name>Maldon</span></p>
+		<p><span class="me-1" data-clock>CLOCK</span></p>
+	</div>
+
+	<button
+		onclick="app.startRecording()"
+		type="button"
+		class="text-white bg-green-500 box-border border border-transparent hover:bg-green-500 focus:ring-4 focus:ring-greenbg-green-500 shadow-xs font-medium leading-5 rounded-lg text-sm px-4 py-2.5 focus:outline-none"
+	>
+		Start
+	</button>
+	<button
+		onclick="app.stopRecording()"
+		type="button"
+		class="text-white bg-red-500 box-border border border-transparent hover:bg-red-500 focus:ring-4 focus:ring-red-500 shadow-xs font-medium leading-5 rounded-lg text-sm px-4 py-2.5 focus:outline-none"
+	>
+		Stop
+	</button>
+	
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+
+		<div>
+			<div
+				class="flex flex-row justify-between bg-primary-600 rounded-lg rounded-b-none border border-gray-600 border-b-0 p-2 text-2xl"
+			>
+				<p><span class="ms-0.5 me-1">Encoders: </span><span id="wheels-category">Focus</span></p>
+				<p>
+					<span class="me-1">Page: </span><span class="me-1" id="wheels-page">0</span
+					><span class="me-1">of</span><span id="wheels-page-total">1</span>
+				</p>
+			</div>
+			<div
+				class="grid grid-cols-4 grid-rows-2 p-2 border border-gray-600 border-t-0 bg-primary-600 rounded-b-lg text-lg"
+			>
+				<% for(let i=0; i < 8; i++) { %>
+				<div
+					class="aspect-square border border-red-500 flex flex-col justify-around items-center"
+					id="wheel-<%= i+1 %>"
+				>
+					<p class="font-bold">Wheel <%= i+1 %></p>
+					<p id="wheel-<%= i+1 %>-name">Name</p>
+					<p id="wheel-<%= i+1 %>-value">Value</p>
+				</div>
+				<% } %>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="/static/js/app.js"></script>

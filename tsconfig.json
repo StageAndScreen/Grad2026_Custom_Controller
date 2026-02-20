@@ -1,0 +1,12 @@
+{
+	"extends": "./tsconfig.build.json",
+	"compilerOptions": {
+		"outDir": "./dist",
+		"baseUrl": "./src/",
+		"paths": {
+			"*": ["./*"]
+		},
+		"typeRoots": ["./src/typings/server", "./src/typings/@types"]
+	},
+	"include": ["./src/server/**/*", "./src/typings/@types/**/*.*"]
+}

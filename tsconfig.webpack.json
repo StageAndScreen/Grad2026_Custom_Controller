@@ -1,0 +1,14 @@
+{
+	"extends": "./tsconfig.build.json",
+	"compilerOptions": {
+		"noImplicitReturns": false,
+
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"declaration": false,
+		"declarationMap": false,
+		"declarationDir": null,
+		"typeRoots": ["./src/typings/client", "./src/typings/@types"]
+	},
+	"include": ["./src/client/static/ts/", "./src/typings/@types/**/*.*"]
+}
